@@ -1,16 +1,16 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, useWindowDimensions, Image } from 'react-native';
-import { colors } from '../src/theme/colors';
-import { spacing, borderRadius } from '../src/theme/spacing';
-import { typography } from '../src/theme/typography';
-import { SectionTitle } from '../src/components/SectionTitle';
+import { View, Text, StyleSheet, useWindowDimensions, Image } from 'react-native';
+import { colors } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/spacing';
+import { typography } from '../../theme/typography';
+import { SectionTitle } from '../SectionTitle';
 
-export default function AboutScreen() {
+export const AboutSection = () => {
   const { width } = useWindowDimensions();
   const isTablet = width > 768;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="About Solinix" subtitle="OUR STORY" />
         <View style={[styles.aboutContainer, isTablet && { flexDirection: 'row' }]}>
@@ -29,18 +29,15 @@ export default function AboutScreen() {
           </View>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: colors.background,
-  },
-  content: {
     padding: spacing.xl,
-    paddingBottom: spacing.xxxl,
+    paddingVertical: spacing.xxl,
   },
   maxWidthContainer: {
     maxWidth: 1200,

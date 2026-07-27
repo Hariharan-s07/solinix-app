@@ -12,12 +12,6 @@ export default function RootLayout() {
           <TopNavbar />
           <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
             <Stack.Screen name="index" options={{ title: 'Home' }} />
-            <Stack.Screen name="about" options={{ title: 'About Us' }} />
-            <Stack.Screen name="services" options={{ title: 'Services' }} />
-            <Stack.Screen name="products" options={{ title: 'Products' }} />
-            <Stack.Screen name="portfolio" options={{ title: 'Portfolio' }} />
-            <Stack.Screen name="blog" options={{ title: 'Blog' }} />
-            <Stack.Screen name="contact" options={{ title: 'Contact' }} />
             <Stack.Screen name="settings" options={{ title: 'Settings' }} />
           </Stack>
         </View>

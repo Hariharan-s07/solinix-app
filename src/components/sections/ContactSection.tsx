@@ -1,14 +1,14 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TextInput, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { colors } from '../src/theme/colors';
-import { spacing, borderRadius } from '../src/theme/spacing';
-import { typography } from '../src/theme/typography';
-import { SectionTitle } from '../src/components/SectionTitle';
-import { Card } from '../src/components/Card';
-import { GradientButton } from '../src/components/GradientButton';
+import { colors } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/spacing';
+import { typography } from '../../theme/typography';
+import { SectionTitle } from '../SectionTitle';
+import { Card } from '../Card';
+import { GradientButton } from '../GradientButton';
 import { Ionicons } from '@expo/vector-icons';
 
 const schema = yup.object().shape({
@@ -19,7 +19,7 @@ const schema = yup.object().shape({
   message: yup.string().required('Message is required'),
 });
 
-export default function ContactScreen() {
+export const ContactSection = () => {
   const { width } = useWindowDimensions();
   const isTablet = width > 768;
   const isDesktop = width >= 1024;
@@ -34,7 +34,7 @@ export default function ContactScreen() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Get In Touch" subtitle="CONTACT US" align="center" />
         <Text style={styles.description}>
@@ -135,18 +135,15 @@ export default function ContactScreen() {
           </View>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: colors.background,
-  },
-  content: {
     padding: spacing.xl,
-    paddingBottom: spacing.xxxl,
+    paddingVertical: spacing.xxl,
   },
   maxWidthContainer: {
     maxWidth: 1200,

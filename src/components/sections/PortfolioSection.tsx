@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, useWindowDimensions } from 'react-native';
-import { colors } from '../src/theme/colors';
-import { spacing, borderRadius } from '../src/theme/spacing';
-import { typography } from '../src/theme/typography';
-import { SectionTitle } from '../src/components/SectionTitle';
+import { colors } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/spacing';
+import { typography } from '../../theme/typography';
+import { SectionTitle } from '../SectionTitle';
 
 const filters = ['All', 'Web', 'Mobile', 'UI Design', 'Branding'];
 
@@ -16,7 +16,7 @@ const mockPortfolio = [
   { id: '6', title: 'Real Estate Portal', tech: 'Vue.js', category: 'Web', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
 ];
 
-export default function PortfolioScreen() {
+export const PortfolioSection = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const { width } = useWindowDimensions();
   const isTablet = width > 768;
@@ -27,7 +27,7 @@ export default function PortfolioScreen() {
     : mockPortfolio.filter(p => p.category === activeFilter);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Our Work" subtitle="PORTFOLIO" />
         
@@ -45,9 +45,9 @@ export default function PortfolioScreen() {
           ))}
         </ScrollView>
 
-        <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap' }]}>
+        <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           {filteredProjects.map(project => (
-            <View key={project.id} style={[styles.projectCard, isTablet && { width: isDesktop ? '31%' : '48%', margin: '1%' }]}>
+            <View key={project.id} style={[styles.projectCard, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
               <Image source={{ uri: project.image }} style={styles.projectImage} resizeMode="cover" />
               <View style={styles.projectInfo}>
                 <Text style={styles.projectTitle}>{project.title}</Text>
@@ -57,18 +57,15 @@ export default function PortfolioScreen() {
           ))}
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: colors.background,
-  },
-  content: {
     padding: spacing.xl,
-    paddingBottom: spacing.xxxl,
+    paddingVertical: spacing.xxl,
   },
   maxWidthContainer: {
     maxWidth: 1200,
@@ -100,7 +97,7 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   grid: {
-    gap: spacing.m,
+    // Mobile will default to column
   },
   projectCard: {
     backgroundColor: colors.white,

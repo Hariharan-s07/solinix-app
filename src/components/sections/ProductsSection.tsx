@@ -1,30 +1,30 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
-import { colors } from '../src/theme/colors';
-import { spacing, borderRadius } from '../src/theme/spacing';
-import { typography } from '../src/theme/typography';
-import { SectionTitle } from '../src/components/SectionTitle';
-import { Card } from '../src/components/Card';
-import { GradientButton } from '../src/components/GradientButton';
-import { mockProducts } from '../src/data/mockData';
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { colors } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/spacing';
+import { typography } from '../../theme/typography';
+import { SectionTitle } from '../SectionTitle';
+import { Card } from '../Card';
+import { GradientButton } from '../GradientButton';
+import { mockProducts } from '../../data/mockData';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function ProductsScreen() {
+export const ProductsSection = () => {
   const { width } = useWindowDimensions();
   const isTablet = width > 768;
   const isDesktop = width >= 1024;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Our Flagship Products" subtitle="PRODUCTS" />
         <Text style={styles.description}>
           Discover our suite of powerful SaaS products designed to streamline your operations and boost productivity.
         </Text>
         
-        <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap' }]}>
+        <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           {mockProducts.map(product => (
-            <Card key={product.id} style={[styles.card, isTablet && { width: isDesktop ? '31%' : '48%', margin: '1%' }]}>
+            <Card key={product.id} style={[styles.card, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
               <View style={styles.header}>
                 <View style={styles.iconContainer}>
                   <Ionicons name={product.icon as any} size={32} color={colors.secondary} />
@@ -37,18 +37,15 @@ export default function ProductsScreen() {
           ))}
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: colors.background,
-  },
-  content: {
     padding: spacing.xl,
-    paddingBottom: spacing.xxxl,
+    paddingVertical: spacing.xxl,
   },
   maxWidthContainer: {
     maxWidth: 1200,
@@ -61,7 +58,7 @@ const styles = StyleSheet.create({
     maxWidth: 800,
   },
   grid: {
-    gap: spacing.m,
+    // Mobile will default to column
   },
   card: {
     padding: spacing.xl,

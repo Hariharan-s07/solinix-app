@@ -1,34 +1,35 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, useWindowDimensions, Modal } from 'react-native';
-import { useRouter, usePathname } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { spacing } from '../theme/spacing';
 
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'About Us', path: '/about' },
-  { name: 'Services', path: '/services' },
-  { name: 'Products', path: '/products' },
-  { name: 'Portfolio', path: '/portfolio' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'Home', path: 'home' },
+  { name: 'About Us', path: 'about' },
+  { name: 'Services', path: 'services' },
+  { name: 'Products', path: 'products' },
+  { name: 'Portfolio', path: 'portfolio' },
+  { name: 'Blog', path: 'blog' },
+  { name: 'Contact', path: 'contact' },
 ];
 
 export const TopNavbar = () => {
   const { width } = useWindowDimensions();
-  const router = useRouter();
-  const pathname = usePathname();
   const isDesktop = width >= 768;
   const [mobileMenuVisible, setMobileMenuVisible] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   const navigateTo = (path: string) => {
     setMobileMenuVisible(false);
-    // Use setTimeout to allow modal to close smoothly before navigation on mobile
-    setTimeout(() => {
-      router.push(path as any);
-    }, 100);
+    setActiveSection(path);
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById(path);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
   };
 
   return (
@@ -45,7 +46,7 @@ export const TopNavbar = () => {
       {isDesktop ? (
         <View style={styles.desktopNav}>
           {navLinks.map((link) => {
-            const isActive = pathname === link.path;
+            const isActive = activeSection === link.path;
             return (
               <TouchableOpacity key={link.name} onPress={() => navigateTo(link.path)} style={styles.navItem}>
                 <Text style={[styles.navText, isActive && styles.navTextActive]}>
@@ -55,7 +56,7 @@ export const TopNavbar = () => {
               </TouchableOpacity>
             );
           })}
-          <TouchableOpacity style={styles.ctaButton} onPress={() => navigateTo('/contact')}>
+          <TouchableOpacity style={styles.ctaButton} onPress={() => navigateTo('contact')}>
             <Text style={styles.ctaButtonText}>Get a Free Consultation</Text>
           </TouchableOpacity>
         </View>
@@ -79,7 +80,7 @@ export const TopNavbar = () => {
           </View>
           <View style={styles.mobileNavLinks}>
             {navLinks.map((link) => {
-              const isActive = pathname === link.path;
+              const isActive = activeSection === link.path;
               return (
                 <TouchableOpacity key={link.name} onPress={() => navigateTo(link.path)} style={styles.mobileNavItem}>
                   <Text style={[styles.mobileNavText, isActive && styles.mobileNavTextActive]}>

@@ -1,30 +1,30 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
-import { colors } from '../src/theme/colors';
-import { spacing, borderRadius } from '../src/theme/spacing';
-import { typography } from '../src/theme/typography';
-import { SectionTitle } from '../src/components/SectionTitle';
-import { Card } from '../src/components/Card';
-import { mockServices } from '../src/data/mockData';
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { colors } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/spacing';
+import { typography } from '../../theme/typography';
+import { SectionTitle } from '../SectionTitle';
+import { Card } from '../Card';
+import { mockServices } from '../../data/mockData';
 import { Ionicons } from '@expo/vector-icons';
-import { PrimaryButton } from '../src/components/PrimaryButton';
+import { PrimaryButton } from '../PrimaryButton';
 
-export default function ServicesScreen() {
+export const ServicesSection = () => {
   const { width } = useWindowDimensions();
   const isTablet = width > 768;
   const isDesktop = width >= 1024;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Our Services" subtitle="WHAT WE DO" />
         <Text style={styles.description}>
           We offer a comprehensive suite of digital services to help your business thrive in the modern landscape.
         </Text>
         
-        <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap' }]}>
+        <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           {mockServices.map(service => (
-            <Card key={service.id} style={[styles.card, isTablet && { width: isDesktop ? '31%' : '48%', margin: '1%' }]}>
+            <Card key={service.id} style={[styles.card, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
               <View style={styles.iconContainer}>
                 <Ionicons name={service.icon as any} size={32} color={colors.primary} />
               </View>
@@ -34,18 +34,15 @@ export default function ServicesScreen() {
           ))}
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: colors.background,
-  },
-  content: {
     padding: spacing.xl,
-    paddingBottom: spacing.xxxl,
+    paddingVertical: spacing.xxl,
   },
   maxWidthContainer: {
     maxWidth: 1200,
@@ -58,7 +55,7 @@ const styles = StyleSheet.create({
     maxWidth: 800,
   },
   grid: {
-    gap: spacing.m,
+    // Mobile will default to column
   },
   card: {
     padding: spacing.xl,
@@ -80,8 +77,5 @@ const styles = StyleSheet.create({
     ...typography.body,
     fontSize: 15,
     lineHeight: 22,
-  },
-  button: {
-    alignSelf: 'flex-start',
   },
 });

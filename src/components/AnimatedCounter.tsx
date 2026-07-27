@@ -46,13 +46,13 @@ const styles = StyleSheet.create({
   },
   value: {
     ...typography.header,
-    color: colors.primary,
+    color: '#ffffff',
     marginBottom: 4,
   },
   label: {
     ...typography.caption,
     fontWeight: '600',
-    color: colors.textLight,
+    color: '#ffffff',
     textTransform: 'uppercase',
   },
 });
