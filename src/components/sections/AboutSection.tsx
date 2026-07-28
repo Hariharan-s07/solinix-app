@@ -1,21 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet, useWindowDimensions, Image } from 'react-native';
-import { colors } from '../../theme/colors';
+import { useThemeColors } from '../../context/ThemeContext';
 import { spacing, borderRadius } from '../../theme/spacing';
 import { typography } from '../../theme/typography';
 import { SectionTitle } from '../SectionTitle';
 
 export const AboutSection = () => {
   const { width } = useWindowDimensions();
+  const colors = useThemeColors();
   const isTablet = width > 768;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="About Solinix" subtitle="OUR STORY" />
         <View style={[styles.aboutContainer, isTablet && { flexDirection: 'row' }]}>
           <View style={[styles.textContainer, isTablet && { flex: 1, paddingRight: spacing.xl }]}>
-            <Text style={styles.description}>
+            <Text style={[styles.description, { color: colors.text }]}>
               Solinix Software Solutions was founded with a single mission: to build powerful, scalable, and beautiful digital products that transform businesses.
               {'\n\n'}
               We believe in the power of technology to automate workflows, increase revenue, and provide unparalleled user experiences. Our team of expert engineers, designers, and strategists work closely with our clients to understand their unique challenges and deliver custom-tailored solutions.
@@ -35,7 +36,6 @@ export const AboutSection = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.background,
     padding: spacing.xl,
     paddingVertical: spacing.xxl,
   },

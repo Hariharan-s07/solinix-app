@@ -1,35 +1,35 @@
 import React from 'react';
 import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
-import { colors } from '../../theme/colors';
+import { useThemeColors } from '../../context/ThemeContext';
 import { spacing, borderRadius } from '../../theme/spacing';
 import { typography } from '../../theme/typography';
 import { SectionTitle } from '../SectionTitle';
 import { Card } from '../Card';
 import { mockServices } from '../../data/mockData';
 import { Ionicons } from '@expo/vector-icons';
-import { PrimaryButton } from '../PrimaryButton';
 
 export const ServicesSection = () => {
   const { width } = useWindowDimensions();
+  const colors = useThemeColors();
   const isTablet = width > 768;
   const isDesktop = width >= 1024;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Our Services" subtitle="WHAT WE DO" />
-        <Text style={styles.description}>
+        <Text style={[styles.description, { color: colors.textLight }]}>
           We offer a comprehensive suite of digital services to help your business thrive in the modern landscape.
         </Text>
         
         <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           {mockServices.map(service => (
-            <Card key={service.id} style={[styles.card, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
-              <View style={styles.iconContainer}>
-                <Ionicons name={service.icon as any} size={32} color={colors.primary} />
+            <Card key={service.id} style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
+              <View style={[styles.iconContainer, { backgroundColor: `${colors.secondary}15` }]}>
+                <Ionicons name={service.icon as any} size={32} color={colors.secondary} />
               </View>
-              <Text style={styles.title}>{service.title}</Text>
-              <Text style={styles.serviceDesc}>{service.description}</Text>
+              <Text style={[styles.title, { color: colors.primary }]}>{service.title}</Text>
+              <Text style={[styles.serviceDesc, { color: colors.textLight }]}>{service.description}</Text>
             </Card>
           ))}
         </View>
@@ -40,7 +40,6 @@ export const ServicesSection = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.background,
     padding: spacing.xl,
     paddingVertical: spacing.xxl,
   },
@@ -61,9 +60,9 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     marginBottom: spacing.l,
     alignItems: 'flex-start',
+    borderWidth: 1,
   },
   iconContainer: {
-    backgroundColor: '#F0E6FF',
     padding: spacing.m,
     borderRadius: borderRadius.round,
     marginBottom: spacing.l,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, useWindowDimensions, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../theme/colors';
+import { useThemeColors, useTheme } from '../context/ThemeContext';
 import { typography } from '../theme/typography';
 import { spacing } from '../theme/spacing';
 
@@ -20,6 +20,8 @@ export const TopNavbar = () => {
   const isDesktop = width >= 768;
   const [mobileMenuVisible, setMobileMenuVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const colors = useThemeColors();
+  const { theme, toggleTheme } = useTheme();
 
   const navigateTo = (path: string) => {
     setMobileMenuVisible(false);
@@ -33,13 +35,13 @@ export const TopNavbar = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
       {/* Logo Area */}
       <TouchableOpacity onPress={() => navigateTo('/')} style={styles.logoContainer}>
-        <Text style={styles.logoText}>
+        <Text style={[styles.logoText, { color: colors.primary }]}>
           SOL<Text style={{ color: colors.secondary }}>INIX</Text>
         </Text>
-        <Text style={styles.logoSubtext}>SOFTWARE SOLUTIONS</Text>
+        <Text style={[styles.logoSubtext, { color: colors.textLight }]}>SOFTWARE SOLUTIONS</Text>
       </TouchableOpacity>
 
       {/* Desktop Navigation */}
@@ -49,29 +51,38 @@ export const TopNavbar = () => {
             const isActive = activeSection === link.path;
             return (
               <TouchableOpacity key={link.name} onPress={() => navigateTo(link.path)} style={styles.navItem}>
-                <Text style={[styles.navText, isActive && styles.navTextActive]}>
+                <Text style={[styles.navText, { color: colors.text }, isActive && { color: colors.secondary }]}>
                   {link.name}
                 </Text>
-                {isActive && <View style={styles.activeIndicator} />}
+                {isActive && <View style={[styles.activeIndicator, { backgroundColor: colors.secondary }]} />}
               </TouchableOpacity>
             );
           })}
-          <TouchableOpacity style={styles.ctaButton} onPress={() => navigateTo('contact')}>
+          
+          <TouchableOpacity onPress={toggleTheme} style={styles.themeToggle}>
+             <Ionicons name={theme === 'dark' ? 'sunny' : 'moon'} size={24} color={colors.text} />
+          </TouchableOpacity>
+
+          <TouchableOpacity style={[styles.ctaButton, { backgroundColor: colors.secondary }]} onPress={() => navigateTo('contact')}>
             <Text style={styles.ctaButtonText}>Get a Free Consultation</Text>
           </TouchableOpacity>
         </View>
       ) : (
-        /* Mobile Hamburger Icon */
-        <TouchableOpacity onPress={() => setMobileMenuVisible(true)} style={styles.hamburger}>
-          <Ionicons name="menu" size={32} color={colors.primary} />
-        </TouchableOpacity>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <TouchableOpacity onPress={toggleTheme} style={[styles.themeToggle, { marginRight: spacing.m }]}>
+             <Ionicons name={theme === 'dark' ? 'sunny' : 'moon'} size={24} color={colors.text} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => setMobileMenuVisible(true)} style={styles.hamburger}>
+            <Ionicons name="menu" size={32} color={colors.primary} />
+          </TouchableOpacity>
+        </View>
       )}
 
       {/* Mobile Menu Modal */}
       <Modal visible={mobileMenuVisible} animationType="slide" transparent={true}>
-        <View style={styles.mobileMenuContainer}>
-          <View style={styles.mobileMenuHeader}>
-            <Text style={styles.logoText}>
+        <View style={[styles.mobileMenuContainer, { backgroundColor: colors.card }]}>
+          <View style={[styles.mobileMenuHeader, { borderBottomColor: colors.border }]}>
+            <Text style={[styles.logoText, { color: colors.primary }]}>
               SOL<Text style={{ color: colors.secondary }}>INIX</Text>
             </Text>
             <TouchableOpacity onPress={() => setMobileMenuVisible(false)}>
@@ -82,8 +93,8 @@ export const TopNavbar = () => {
             {navLinks.map((link) => {
               const isActive = activeSection === link.path;
               return (
-                <TouchableOpacity key={link.name} onPress={() => navigateTo(link.path)} style={styles.mobileNavItem}>
-                  <Text style={[styles.mobileNavText, isActive && styles.mobileNavTextActive]}>
+                <TouchableOpacity key={link.name} onPress={() => navigateTo(link.path)} style={[styles.mobileNavItem, { borderBottomColor: colors.border }]}>
+                  <Text style={[styles.mobileNavText, { color: colors.text }, isActive && { color: colors.secondary }]}>
                     {link.name}
                   </Text>
                 </TouchableOpacity>
@@ -99,13 +110,11 @@ export const TopNavbar = () => {
 const styles = StyleSheet.create({
   container: {
     height: 80,
-    backgroundColor: colors.white,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
     elevation: 4,
     shadowColor: '#000',
     shadowOpacity: 0.1,
@@ -118,13 +127,11 @@ const styles = StyleSheet.create({
   logoText: {
     ...typography.header,
     fontSize: 28,
-    color: colors.primary,
     lineHeight: 32,
   },
   logoSubtext: {
     ...typography.caption,
     fontSize: 10,
-    color: colors.textLight,
     letterSpacing: 1,
   },
   desktopNav: {
@@ -138,11 +145,7 @@ const styles = StyleSheet.create({
   },
   navText: {
     ...typography.button,
-    color: colors.text,
     fontWeight: '500',
-  },
-  navTextActive: {
-    color: colors.secondary,
   },
   activeIndicator: {
     position: 'absolute',
@@ -150,11 +153,13 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 3,
-    backgroundColor: colors.secondary,
     borderRadius: 2,
   },
+  themeToggle: {
+    marginLeft: spacing.m,
+    padding: spacing.xs,
+  },
   ctaButton: {
-    backgroundColor: colors.secondary,
     paddingVertical: spacing.s,
     paddingHorizontal: spacing.l,
     borderRadius: 20,
@@ -169,7 +174,6 @@ const styles = StyleSheet.create({
   },
   mobileMenuContainer: {
     flex: 1,
-    backgroundColor: colors.white,
     paddingTop: 40,
   },
   mobileMenuHeader: {
@@ -179,7 +183,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.m,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
   },
   mobileNavLinks: {
     padding: spacing.xl,
@@ -187,14 +190,9 @@ const styles = StyleSheet.create({
   mobileNavItem: {
     paddingVertical: spacing.m,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
   },
   mobileNavText: {
     ...typography.title,
     fontSize: 18,
-    color: colors.text,
-  },
-  mobileNavTextActive: {
-    color: colors.secondary,
   },
 });

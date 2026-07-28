@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Image, useWindowDimensions, SafeAreaView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { colors } from '../src/theme/colors';
+import { useThemeColors } from '../src/context/ThemeContext';
 import { spacing, borderRadius } from '../src/theme/spacing';
 import { typography } from '../src/theme/typography';
 import { PrimaryButton } from '../src/components/PrimaryButton';
@@ -19,25 +19,26 @@ import { ContactSection } from '../src/components/sections/ContactSection';
 
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
+  const colors = useThemeColors();
   const isTablet = width > 768;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
         
         {/* Hero Section */}
         <View nativeID="home">
           <LinearGradient
-            colors={['rgba(255,255,255,0.9)', 'rgba(247,248,252,0.95)']}
+            colors={[colors.gradientStart, colors.gradientEnd]}
             style={styles.heroSection}
           >
             <View style={[styles.maxWidthContainer, isTablet && { flexDirection: 'row', alignItems: 'center' }]}>
               <View style={[styles.heroTextContainer, isTablet && { flex: 1, paddingRight: spacing.xl }]}>
-                <Text style={styles.heroTitle}>
+                <Text style={[styles.heroTitle, { color: colors.primary }]}>
                   Building Digital Solutions{'\n'}
                   <Text style={{ color: colors.secondary }}>That Drive Business Growth</Text>
                 </Text>
-                <Text style={styles.heroDescription}>
+                <Text style={[styles.heroDescription, { color: colors.text }]}>
                   We build innovative software, mobile applications, websites and run digital marketing campaigns that help businesses grow, automate and succeed.
                 </Text>
                 <View style={styles.heroButtons}>
@@ -46,7 +47,8 @@ export default function HomeScreen() {
                   }} style={styles.heroButton} />
                   <PrimaryButton title="Our Products" onPress={() => {
                     if (typeof document !== 'undefined') document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-                  }} style={[styles.heroButton, styles.secondaryHeroButton]} />
+                  }} style={[styles.heroButton, styles.secondaryHeroButton, { borderColor: colors.primary, backgroundColor: 'transparent' }]} 
+                  textStyle={{ color: colors.primary }} />
                 </View>
               </View>
               <View style={[styles.heroImageContainer, isTablet && { flex: 1 }]}>
@@ -78,7 +80,7 @@ export default function HomeScreen() {
 
         {/* Stats Section */}
         <LinearGradient
-          colors={[colors.primary, '#1a3c8e']}
+          colors={[colors.primary, colors.secondary]}
           style={styles.statsSection}
         >
           <View style={[styles.maxWidthContainer, styles.statsGrid, isTablet && { flexDirection: 'row', justifyContent: 'space-around' }]}>
@@ -106,7 +108,6 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.background,
   },
   container: {
     flex: 1,
@@ -128,8 +129,8 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     ...typography.header,
-    fontSize: 42,
-    lineHeight: 52,
+    fontSize: 46,
+    lineHeight: 56,
     marginBottom: spacing.m,
   },
   heroDescription: {
@@ -149,13 +150,11 @@ const styles = StyleSheet.create({
     minWidth: 160,
   },
   secondaryHeroButton: {
-    backgroundColor: colors.primary,
     borderWidth: 2,
-    borderColor: colors.primary,
   },
   heroImageContainer: {
     width: '100%',
-    height: 350,
+    height: 400,
     marginTop: spacing.xl,
     borderRadius: borderRadius.large,
     overflow: 'hidden',
