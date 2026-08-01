@@ -6,36 +6,42 @@ export const mockServices = [
     title: 'Custom Software Development',
     description: 'Scalable software solutions tailored to your business requirements.',
     icon: 'code-slash' as keyof typeof Ionicons.glyphMap,
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: '2',
     title: 'Website Development',
     description: 'Responsive, fast and SEO-friendly websites that drive results.',
     icon: 'globe-outline' as keyof typeof Ionicons.glyphMap,
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: '3',
     title: 'Mobile App Development',
     description: 'Android, iOS & cross-platform apps with seamless user experiences.',
     icon: 'phone-portrait-outline' as keyof typeof Ionicons.glyphMap,
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: '4',
     title: 'UI/UX Design',
     description: 'Creative and intuitive designs that enhance engagement.',
     icon: 'color-palette-outline' as keyof typeof Ionicons.glyphMap,
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: '5',
     title: 'Digital Marketing',
     description: 'Result-driven marketing strategies to grow your brand and leads.',
     icon: 'megaphone-outline' as keyof typeof Ionicons.glyphMap,
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: '6',
     title: 'Cloud & Maintenance',
     description: 'Secure hosting, cloud deployment and ongoing support.',
     icon: 'cloud-done-outline' as keyof typeof Ionicons.glyphMap,
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80',
   },
 ];
 

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, useWindowDimensions, Modal } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, withSequence } from 'react-native-reanimated';
+import { useEffect } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { useThemeColors, useTheme } from '../context/ThemeContext';
 import { typography } from '../theme/typography';
@@ -34,14 +36,33 @@ export const TopNavbar = () => {
     }
   };
 
+  const scale = useSharedValue(1);
+
+  useEffect(() => {
+    scale.value = withRepeat(
+      withSequence(
+        withTiming(1.05, { duration: 1500 }),
+        withTiming(1, { duration: 1500 })
+      ),
+      -1, // infinite
+      true // reverse
+    );
+  }, []);
+
+  const animatedLogoStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }]
+  }));
+
   return (
     <View style={[styles.container, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
       {/* Logo Area */}
       <TouchableOpacity onPress={() => navigateTo('/')} style={styles.logoContainer}>
-        <Text style={[styles.logoText, { color: colors.primary }]}>
-          SOL<Text style={{ color: colors.secondary }}>INIX</Text>
-        </Text>
-        <Text style={[styles.logoSubtext, { color: colors.textLight }]}>SOFTWARE SOLUTIONS</Text>
+        <Animated.View style={animatedLogoStyle}>
+          <Text style={[styles.logoText, { color: '#9333EA' }]}>
+            SOLINIX
+          </Text>
+          <Text style={[styles.logoSubtext, { color: colors.textLight }]}>SOFTWARE SOLUTION</Text>
+        </Animated.View>
       </TouchableOpacity>
 
       {/* Desktop Navigation */}
@@ -82,9 +103,12 @@ export const TopNavbar = () => {
       <Modal visible={mobileMenuVisible} animationType="slide" transparent={true}>
         <View style={[styles.mobileMenuContainer, { backgroundColor: colors.card }]}>
           <View style={[styles.mobileMenuHeader, { borderBottomColor: colors.border }]}>
-            <Text style={[styles.logoText, { color: colors.primary }]}>
-              SOL<Text style={{ color: colors.secondary }}>INIX</Text>
-            </Text>
+            <Animated.View style={animatedLogoStyle}>
+              <Text style={[styles.logoText, { color: '#9333EA' }]}>
+                SOLINIX
+              </Text>
+              <Text style={[styles.logoSubtext, { color: colors.textLight }]}>SOFTWARE SOLUTION</Text>
+            </Animated.View>
             <TouchableOpacity onPress={() => setMobileMenuVisible(false)}>
               <Ionicons name="close" size={32} color={colors.primary} />
             </TouchableOpacity>
@@ -126,13 +150,15 @@ const styles = StyleSheet.create({
   },
   logoText: {
     ...typography.header,
-    fontSize: 28,
-    lineHeight: 32,
+    fontSize: 32,
+    lineHeight: 36,
+    letterSpacing: 2,
   },
   logoSubtext: {
     ...typography.caption,
-    fontSize: 10,
-    letterSpacing: 1,
+    fontSize: 11,
+    letterSpacing: 2,
+    marginTop: -4,
   },
   desktopNav: {
     flexDirection: 'row',

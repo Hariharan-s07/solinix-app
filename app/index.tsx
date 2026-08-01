@@ -12,6 +12,8 @@ import { mockStats } from '../src/data/mockData';
 // Import our sections
 import { AboutSection } from '../src/components/sections/AboutSection';
 import { ServicesSection } from '../src/components/sections/ServicesSection';
+import { TechnologiesSection } from '../src/components/sections/TechnologiesSection';
+import { WhyChooseUsSection } from '../src/components/sections/WhyChooseUsSection';
 import { ProductsSection } from '../src/components/sections/ProductsSection';
 import { PortfolioSection } from '../src/components/sections/PortfolioSection';
 import { BlogSection } from '../src/components/sections/BlogSection';
@@ -34,9 +36,12 @@ export default function HomeScreen() {
           >
             <View style={[styles.maxWidthContainer, isTablet && { flexDirection: 'row', alignItems: 'center' }]}>
               <View style={[styles.heroTextContainer, isTablet && { flex: 1, paddingRight: spacing.xl }]}>
+                <View style={[styles.badge, { backgroundColor: colors.secondary + '15', borderColor: colors.secondary + '30' }]}>
+                  <Text style={[styles.badgeText, { color: colors.secondary }]}>🚀 Leading Software Solutions</Text>
+                </View>
                 <Text style={[styles.heroTitle, { color: colors.primary }]}>
                   Building Digital Solutions{'\n'}
-                  <Text style={{ color: colors.secondary }}>That Drive Business Growth</Text>
+                  That Drive Business Growth
                 </Text>
                 <Text style={[styles.heroDescription, { color: colors.text }]}>
                   We build innovative software, mobile applications, websites and run digital marketing campaigns that help businesses grow, automate and succeed.
@@ -61,9 +66,13 @@ export default function HomeScreen() {
           </LinearGradient>
         </View>
 
+        <TechnologiesSection />
+
         <View nativeID="about">
           <AboutSection />
         </View>
+
+        <WhyChooseUsSection />
 
         <View nativeID="services">
           <ServicesSection />
@@ -122,9 +131,22 @@ const styles = StyleSheet.create({
   heroSection: {
     padding: spacing.xl,
     paddingVertical: spacing.xxxl,
+    paddingTop: 80, // Add more padding top for a spacious look
   },
   heroTextContainer: {
     marginBottom: spacing.xl,
+    alignItems: 'flex-start',
+  },
+  badge: {
+    paddingHorizontal: spacing.m,
+    paddingVertical: spacing.xs,
+    borderRadius: borderRadius.round,
+    borderWidth: 1,
+    marginBottom: spacing.l,
+  },
+  badgeText: {
+    ...typography.caption,
+    fontWeight: 'bold',
   },
   heroTitle: {
     ...typography.header,

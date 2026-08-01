@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, useWindowDimensions, Image } from 'react-native';
 import { useThemeColors } from '../../context/ThemeContext';
 import { spacing, borderRadius } from '../../theme/spacing';
 import { typography } from '../../theme/typography';
@@ -25,11 +25,14 @@ export const ServicesSection = () => {
         <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           {mockServices.map(service => (
             <Card key={service.id} style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
+              <Image source={{ uri: service.image }} style={styles.cardImage} resizeMode="cover" />
               <View style={[styles.iconContainer, { backgroundColor: `${colors.secondary}15` }]}>
                 <Ionicons name={service.icon as any} size={32} color={colors.secondary} />
               </View>
-              <Text style={[styles.title, { color: colors.primary }]}>{service.title}</Text>
-              <Text style={[styles.serviceDesc, { color: colors.textLight }]}>{service.description}</Text>
+              <View style={styles.cardContent}>
+                <Text style={[styles.title, { color: colors.primary }]}>{service.title}</Text>
+                <Text style={[styles.serviceDesc, { color: colors.textLight }]}>{service.description}</Text>
+              </View>
             </Card>
           ))}
         </View>
@@ -57,15 +60,25 @@ const styles = StyleSheet.create({
     // Mobile will default to column
   },
   card: {
-    padding: spacing.xl,
     marginBottom: spacing.l,
     alignItems: 'flex-start',
     borderWidth: 1,
+    overflow: 'hidden',
+  },
+  cardImage: {
+    width: '100%',
+    height: 180,
+  },
+  cardContent: {
+    padding: spacing.xl,
+    paddingTop: 0,
   },
   iconContainer: {
     padding: spacing.m,
     borderRadius: borderRadius.round,
     marginBottom: spacing.l,
+    marginTop: spacing.xl,
+    marginLeft: spacing.xl,
   },
   title: {
     ...typography.title,
