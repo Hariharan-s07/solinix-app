@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TextInput, useWindowDimensions } from 'react-na
 import { useForm, Controller } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useThemeColors } from '../../context/ThemeContext';
 import { colors } from '../../theme/colors';
 import { spacing, borderRadius } from '../../theme/spacing';
 import { typography } from '../../theme/typography';
@@ -21,6 +22,7 @@ const schema = yup.object().shape({
 
 export const ContactSection = () => {
   const { width } = useWindowDimensions();
+  const themeColors = useThemeColors();
   const isTablet = width > 768;
   const isDesktop = width >= 1024;
   
@@ -34,38 +36,38 @@ export const ContactSection = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: themeColors.background }]}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Get In Touch" subtitle="CONTACT US" align="center" />
-        <Text style={styles.description}>
+        <Text style={[styles.description, { color: themeColors.textLight }]}>
           Have a project in mind or want to learn more about our products? We'd love to hear from you.
         </Text>
         
         <View style={[styles.mainLayout, isTablet && { flexDirection: 'row', gap: spacing.xxl }]}>
           {/* Contact Info */}
           <View style={[styles.infoSection, isTablet && { flex: 1 }]}>
-            <Card style={styles.infoCard}>
+            <Card style={[styles.infoCard, { backgroundColor: themeColors.card, borderColor: themeColors.border }]}>
               <View style={styles.infoRow}>
-                <Ionicons name="location" size={24} color={colors.secondary} />
+                <Ionicons name="location" size={24} color={themeColors.secondary} />
                 <View style={styles.infoTextContainer}>
-                  <Text style={styles.infoTitle}>Our Office</Text>
-                  <Text style={styles.infoText}>123 Tech Park, Innovation Valley, CA 94043</Text>
+                  <Text style={[styles.infoTitle, { color: themeColors.primary }]}>Our Office</Text>
+                  <Text style={[styles.infoText, { color: themeColors.text }]}>123 Tech Park, Innovation Valley, CA 94043</Text>
                 </View>
               </View>
               
               <View style={styles.infoRow}>
-                <Ionicons name="mail" size={24} color={colors.secondary} />
+                <Ionicons name="mail" size={24} color={themeColors.secondary} />
                 <View style={styles.infoTextContainer}>
-                  <Text style={styles.infoTitle}>Email Us</Text>
-                  <Text style={styles.infoText}>hello@solinix.com</Text>
+                  <Text style={[styles.infoTitle, { color: themeColors.primary }]}>Email Us</Text>
+                  <Text style={[styles.infoText, { color: themeColors.text }]}>hello@solinix.com</Text>
                 </View>
               </View>
               
               <View style={styles.infoRow}>
-                <Ionicons name="call" size={24} color={colors.secondary} />
+                <Ionicons name="call" size={24} color={themeColors.secondary} />
                 <View style={styles.infoTextContainer}>
-                  <Text style={styles.infoTitle}>Call Us</Text>
-                  <Text style={styles.infoText}>+1 (555) 123-4567</Text>
+                  <Text style={[styles.infoTitle, { color: themeColors.primary }]}>Call Us</Text>
+                  <Text style={[styles.infoText, { color: themeColors.text }]}>+1 (555) 123-4567</Text>
                 </View>
               </View>
             </Card>
@@ -73,19 +75,20 @@ export const ContactSection = () => {
           
           {/* Contact Form */}
           <View style={[styles.formSection, isTablet && { flex: 1.5 }]}>
-            <Card style={styles.formCard}>
-              <Text style={styles.formTitle}>Send us a Message</Text>
+            <Card style={[styles.formCard, { backgroundColor: themeColors.card, borderColor: themeColors.border }]}>
+              <Text style={[styles.formTitle, { color: themeColors.primary }]}>Send us a Message</Text>
               
               <Controller
                 control={control}
                 name="name"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <TextInput
-                    style={[styles.input, errors.name && styles.inputError]}
+                    style={[styles.input, { backgroundColor: themeColors.background, borderColor: themeColors.border, color: themeColors.text }, errors.name && styles.inputError]}
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
                     placeholder="Your Name"
+                    placeholderTextColor={themeColors.textLight}
                   />
                 )}
               />
@@ -96,11 +99,12 @@ export const ContactSection = () => {
                 name="email"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <TextInput
-                    style={[styles.input, errors.email && styles.inputError]}
+                    style={[styles.input, { backgroundColor: themeColors.background, borderColor: themeColors.border, color: themeColors.text }, errors.email && styles.inputError]}
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
                     placeholder="Your Email"
+                    placeholderTextColor={themeColors.textLight}
                     keyboardType="email-address"
                     autoCapitalize="none"
                   />
@@ -113,11 +117,12 @@ export const ContactSection = () => {
                 name="message"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <TextInput
-                    style={[styles.input, styles.textArea, errors.message && styles.inputError]}
+                    style={[styles.input, styles.textArea, { backgroundColor: themeColors.background, borderColor: themeColors.border, color: themeColors.text }, errors.message && styles.inputError]}
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
                     placeholder="Your Message"
+                    placeholderTextColor={themeColors.textLight}
                     multiline
                     numberOfLines={4}
                     textAlignVertical="top"

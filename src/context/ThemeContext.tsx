@@ -13,14 +13,12 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const systemColorScheme = useColorScheme();
-  const [theme, setTheme] = useState<Theme>(systemColorScheme === 'dark' ? 'dark' : 'light');
+  const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    if (systemColorScheme) {
-      setTheme(systemColorScheme === 'dark' ? 'dark' : 'light');
-    }
-  }, [systemColorScheme]);
+    // Force light mode, ignoring system color scheme
+    setTheme('light');
+  }, []);
 
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));

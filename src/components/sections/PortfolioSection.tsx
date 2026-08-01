@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, useWindowDimensions } from 'react-native';
+import { useThemeColors } from '../../context/ThemeContext';
 import { colors } from '../../theme/colors';
 import { spacing, borderRadius } from '../../theme/spacing';
 import { typography } from '../../theme/typography';
@@ -19,6 +20,7 @@ const mockPortfolio = [
 export const PortfolioSection = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const { width } = useWindowDimensions();
+  const themeColors = useThemeColors();
   const isTablet = width > 768;
   const isDesktop = width >= 1024;
 
@@ -27,7 +29,7 @@ export const PortfolioSection = () => {
     : mockPortfolio.filter(p => p.category === activeFilter);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: themeColors.background }]}>
       <View style={styles.maxWidthContainer}>
         <SectionTitle title="Our Work" subtitle="PORTFOLIO" />
         
@@ -35,10 +37,18 @@ export const PortfolioSection = () => {
           {filters.map(filter => (
             <TouchableOpacity 
               key={filter} 
-              style={[styles.filterBtn, activeFilter === filter && styles.activeFilterBtn]}
+              style={[
+                styles.filterBtn, 
+                { backgroundColor: themeColors.card, borderColor: themeColors.border },
+                activeFilter === filter && { backgroundColor: themeColors.primary, borderColor: themeColors.primary }
+              ]}
               onPress={() => setActiveFilter(filter)}
             >
-              <Text style={[styles.filterText, activeFilter === filter && styles.activeFilterText]}>
+              <Text style={[
+                styles.filterText, 
+                { color: themeColors.text },
+                activeFilter === filter && styles.activeFilterText
+              ]}>
                 {filter}
               </Text>
             </TouchableOpacity>
@@ -47,11 +57,11 @@ export const PortfolioSection = () => {
 
         <View style={[styles.grid, isTablet && { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           {filteredProjects.map(project => (
-            <View key={project.id} style={[styles.projectCard, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
+            <View key={project.id} style={[styles.projectCard, { backgroundColor: themeColors.card }, isTablet && { width: isDesktop ? '32%' : '48%' }]}>
               <Image source={{ uri: project.image }} style={styles.projectImage} resizeMode="cover" />
               <View style={styles.projectInfo}>
-                <Text style={styles.projectTitle}>{project.title}</Text>
-                <Text style={styles.projectTech}>{project.tech}</Text>
+                <Text style={[styles.projectTitle, { color: themeColors.text }]}>{project.title}</Text>
+                <Text style={[styles.projectTech, { color: themeColors.secondary }]}>{project.tech}</Text>
               </View>
             </View>
           ))}

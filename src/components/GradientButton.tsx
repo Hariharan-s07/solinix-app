@@ -1,7 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, TouchableOpacityProps, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { colors } from '../theme/colors';
+import { useThemeColors } from '../context/ThemeContext';
 import { spacing, borderRadius } from '../theme/spacing';
 import { typography } from '../theme/typography';
 
@@ -10,16 +9,12 @@ interface GradientButtonProps extends TouchableOpacityProps {
 }
 
 export const GradientButton: React.FC<GradientButtonProps> = ({ title, style, ...props }) => {
+  const themeColors = useThemeColors();
   return (
     <TouchableOpacity activeOpacity={0.8} style={[styles.container, style]} {...props}>
-      <LinearGradient
-        colors={[colors.secondary, colors.primary]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.gradient}
-      >
-        <Text style={styles.text}>{title}</Text>
-      </LinearGradient>
+      <View style={[styles.button, { borderColor: themeColors.text }]}>
+        <Text style={[styles.text, { color: themeColors.text }]}>{title}</Text>
+      </View>
     </TouchableOpacity>
   );
 };
@@ -29,7 +24,9 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.medium,
     overflow: 'hidden',
   },
-  gradient: {
+  button: {
+    backgroundColor: 'transparent',
+    borderWidth: 2,
     paddingVertical: spacing.m,
     paddingHorizontal: spacing.l,
     alignItems: 'center',

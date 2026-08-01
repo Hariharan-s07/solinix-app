@@ -63,8 +63,8 @@ export const TopNavbar = () => {
              <Ionicons name={theme === 'dark' ? 'sunny' : 'moon'} size={24} color={colors.text} />
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.ctaButton, { backgroundColor: colors.secondary }]} onPress={() => navigateTo('contact')}>
-            <Text style={styles.ctaButtonText}>Get a Free Consultation</Text>
+          <TouchableOpacity style={[styles.ctaButton, { backgroundColor: 'transparent', borderWidth: 2, borderColor: colors.text }]} onPress={() => navigateTo('contact')}>
+            <Text style={[styles.ctaButtonText, { color: colors.text }]}>Get a Free Consultation</Text>
           </TouchableOpacity>
         </View>
       ) : (

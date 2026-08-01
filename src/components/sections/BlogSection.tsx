@@ -1,12 +1,14 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useThemeColors } from '../../context/ThemeContext';
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
 
 export const BlogSection = () => {
+  const themeColors = useThemeColors();
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Blog Coming Soon</Text>
+    <View style={[styles.container, { backgroundColor: themeColors.background }]}>
+      <Text style={[styles.text, { color: themeColors.primary }]}>Blog Coming Soon</Text>
     </View>
   );
 }

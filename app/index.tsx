@@ -47,8 +47,7 @@ export default function HomeScreen() {
                   }} style={styles.heroButton} />
                   <PrimaryButton title="Our Products" onPress={() => {
                     if (typeof document !== 'undefined') document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-                  }} style={[styles.heroButton, styles.secondaryHeroButton, { borderColor: colors.primary, backgroundColor: 'transparent' }]} 
-                  textStyle={{ color: colors.primary }} />
+                  }} style={[styles.heroButton, styles.secondaryHeroButton]} />
                 </View>
               </View>
               <View style={[styles.heroImageContainer, isTablet && { flex: 1 }]}>
